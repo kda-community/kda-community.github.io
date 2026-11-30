@@ -20,7 +20,7 @@ Kadena Community Edition is the official community hub for the Kadena blockchain
 - Ecosystem: https://kda-chain.org/ecosystem.html — dApps, tools and protocols
 - Wallets: https://kda-chain.org/wallets.html — non-custodial KDA wallets
 - How-to Guides: https://kda-chain.org/how-to.html — practical walkthroughs
-- How to Buy/Sell KDA: https://kda-chain.org/how-to-buy.html — USDC to kb-USDC to DCA KDA
+- How to Buy/Sell KDA: https://kda-chain.org/how-to-buy.html — choose a quick swap, recurring buys, or the peer-to-peer order book
 - History: https://kda-chain.org/history.html — how the community takeover happened
 - Timeline: https://kda-chain.org/timeline.html — releases, votes and milestones
 - Docs: https://kda-chain.org/docs/ — technical documentation
