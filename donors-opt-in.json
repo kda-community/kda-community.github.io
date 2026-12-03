@@ -1,0 +1,9 @@
+{
+    "optIns": [
+        {
+            "name": "Example Donor",
+            "matches": "INSERT-KDA-ACCOUNT",
+            "note": "Replace with the donor wallet address or transaction hash from their GitHub issue / Discord message."
+        }
+    ]
+}

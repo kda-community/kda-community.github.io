@@ -17,6 +17,7 @@ Kadena Community Edition is the official community hub for the Kadena blockchain
 - Miners: https://kda-chain.org/miners.html — mining pools and ASIC sellers
 - Developers: https://kda-chain.org/developers.html — building on Pact and Chainweb
 - DAO: https://kda-chain.org/dao.html — governance and community funding
+Donate: https://kda-chain.org/donate.html — fund KDA development in 2027, live progress toward the baseline
 - Ecosystem: https://kda-chain.org/ecosystem.html — dApps, tools and protocols
 - Wallets: https://kda-chain.org/wallets.html — non-custodial KDA wallets
 - How-to Guides: https://kda-chain.org/how-to.html — practical walkthroughs

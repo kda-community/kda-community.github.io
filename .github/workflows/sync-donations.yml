@@ -1,0 +1,36 @@
+name: Sync donations data
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+
+  sync:
+    name: "Refresh donations.json"
+    runs-on: ubuntu-latest
+
+    steps:
+
+    - name: Checkout repository
+      uses: actions/checkout@v7
+
+    - name: Install node
+      uses: actions/setup-node@v7
+      with:
+        node-version: 24
+
+    - name: Sync donation data
+      run: node scripts/sync-donations.mjs
+
+    - name: Commit updates
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+        git add donations.json donors-opt-in.json
+        git diff --cached --quiet || git commit -m "chore(data): sync donation balances"
+        git push
