@@ -326,9 +326,9 @@
                             <tr class="border-b border-gray-200 dark:border-gray-700 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
                                 <th class="py-2 pr-4 font-bold">#</th>
                                 <th class="py-2 pr-4 font-bold">Donor</th>
-                                <th class="py-2 pr-4 font-bold">Network</th>
+                                <th class="py-2 pr-4 font-bold">Token</th>
                                 <th class="py-2 pr-4 font-bold">Amount</th>
-                                <th class="py-2 font-bold">Transaction</th>
+                                <th class="py-2 pr-4 font-bold">Date</th>
                             </tr>
                         </thead>
                         <tbody id="donor-rows" class="divide-y divide-gray-200 dark:divide-gray-700"></tbody>
@@ -633,10 +633,10 @@
             tbody.innerHTML = slice.map(function (d, i) {
                 var link = d.tx ? '<a href="' + d.tx + '" target="_blank" class="external-link text-brand hover:underline">View</a>' : '—';
                 return '<tr><td class="py-2 pr-4 font-mono">' + (startAt + i + 1) + '</td>'
-                    + '<td class="py-2 pr-4 font-bold">' + (d.name || 'Anonymous') + '</td>'
-                    + '<td class="py-2 pr-4 text-gray-600 dark:text-gray-400">' + (d.network || '—') + '</td>'
-                    + '<td class="py-2 pr-4 font-mono">' + fmtUsd(d.amountUsd || 0) + '</td>'
-                    + '<td class="py-2">' + link + '</td></tr>';
+                    + '<td class="py-2 pr-4 font-bold">' + (d.sender || 'Anonymous') + '</td>'
+                    + '<td class="py-2 pr-4 text-gray-600 dark:text-gray-400">' + (d.token || '—') + '</td>'
+                    + '<td class="py-2 pr-4 font-mono">' + fmtUsd(Number(d.value_usd) || 0) + '</td>'
+                    + '<td class="py-2">' + new Date(d.date).toDateString() + '</td></tr>';
             }).join('');
             var pages = Math.max(1, Math.ceil(donorData.length / PAGE_SIZE));
             document.getElementById('donor-page-info').textContent = 'Page ' + (donorPage + 1) + ' of ' + pages;
@@ -649,27 +649,30 @@
         }
 
         function paint(data) {
-            var total = Number(data.totalRaisedUsd || 0);
+            var total = data.reduce( (acc, d) => acc + (d.value_usd || 0.0), 0.0)
+            var total_dao = data.filter( d => d.sender=="Dao").reduce( (acc, d) => acc + (d.value_usd || 0.0), 0.0)
             document.getElementById('raised-total').textContent = fmtUsd(total);
             document.getElementById('raised-bar').style.width = Math.min(100, Math.round(total / BASELINE * 100)) + '%';
-            if (data.daoContribution) {
-                var badge = document.getElementById('dao-badge');
-                var status = data.daoContribution.status === 'approved' ? 'Approved' : 'Pending';
-                badge.textContent = 'DAO contribution: ' + fmtUsd(data.daoContribution.amountUsd || 0) + ' — ' + status;
-            }
+
+            var badge = document.getElementById('dao-badge');
+            var status = total_dao ? 'Approved' : 'Pending';
+            badge.textContent = 'DAO contribution: ' + fmtUsd(total_dao) + ' — ' + status;
+
             if (data.wallets) {
                 if (data.wallets.kda && data.wallets.kda.address) document.getElementById('addr-kda').textContent = data.wallets.kda.address;
                 if (data.wallets.eth && data.wallets.eth.address) document.getElementById('addr-eth').textContent = data.wallets.eth.address;
                 if (data.wallets.kda) document.getElementById('bal-kda').textContent = fmtUsd(data.wallets.kda.usd || 0);
                 if (data.wallets.eth) document.getElementById('bal-eth').textContent = fmtUsd(data.wallets.eth.usd || 0);
             }
-            if (data.lastUpdated) document.getElementById('updated-line').textContent = 'Last updated: ' + new Date(data.lastUpdated).toLocaleString();
-            donorData = data.donors || [];
+
+            document.getElementById('updated-line').textContent = 'Last updated: ' + new Date().toLocaleString();
+
+            donorData = data || [];
             renderTier(total); renderDonors();
         }
 
         document.addEventListener('DOMContentLoaded', function () {
-            fetch('./donations.json')
+            fetch('https://raw.githubusercontent.com/kda-community/donations/refs/heads/test/output/donations.json')
                 .then(function (r) { return r.json(); })
                 .then(paint)
                 .catch(function (error) { console.log('Error loading donations.json:', error); });
